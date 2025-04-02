@@ -1,0 +1,31 @@
+input {
+  width: 100%;
+  max-width: 400px; /* Keeps inputs reasonably sized */
+  padding: 12px; /* Comfortable spacing */
+  font-size: 16px; /* Readable text */
+  border: 2px solid #ccc; /* Subtle border */
+  border-radius: 5px; /* Smooth corners */
+  margin-bottom: 10px; /* Space between inputs */
+  display: block; /* Ensures proper spacing */
+}
+
+input:focus {
+  border-color: #007bff; /* Highlight on focus */
+  outline: none;
+  box-shadow: 0px 0px 5px rgba(0, 123, 255, 0.5); /* Light glow effect */
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
