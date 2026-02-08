@@ -2,6 +2,8 @@ import { BrowserRouter as Router, Route, Routes, Link } from "react-router-dom";
 import PatientRecords from "./PatientRecords";
 import AddPatient from "./AddPatient";
 import PatientDetails from "./PatientDetails";
+import BigDataDashboard from "./components/BigDataDashboard";
+import Sidebar from "./components/Sidebar";
 import "./styles.css";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -9,13 +11,14 @@ import "react-toastify/dist/ReactToastify.css";
 const Home = () => {
   return (
     <div className="landing-page">
-      <h1>Welcome to AI Diagnostic Tool</h1>
+      <h1>Big Data Medical Analytics at Your Fingertips</h1>
       <p>
-        Our AI-powered system helps medical professionals quickly diagnose patients
-        based on their symptoms. Manage patient records efficiently and get accurate AI-driven insights.
+        Leverage our advanced Big Data-driven diagnostic system to quickly identify
+        potential health conditions based on symptoms. Streamline patient
+        management and gain clinical insights in seconds.
       </p>
       <Link to="/add-patient">
-        <button className="get-started-btn">Get Started</button>
+        <button className="get-started-btn">Start Diagnosis</button>
       </Link>
     </div>
   );
@@ -25,33 +28,22 @@ const App = () => {
   return (
     <Router>
       <div className="app-container">
-        {/* Navigation Bar */}
-        <nav className="navbar">
-          <h1 className="logo">AI Diagnostic Tool</h1>
-          <ul className="nav-links">
-            <li>
-              <Link to="/">🏠 Home</Link>
-            </li>
-            <li>
-              <Link to="/add-patient">➕ Add Patient</Link>
-            </li>
-            <li>
-              <Link to="/patient-records">📋 Patient Records</Link>
-            </li>
-          </ul>
-        </nav>
+        <Sidebar />
 
-        {/* Toast Notification Container */}
-        <ToastContainer />
-
-        {/* Page Content */}
         <div className="content">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/add-patient" element={<AddPatient />} />
-            <Route path="/patient-records" element={<PatientRecords />} />
-            <Route path="/patient/:id" element={<PatientDetails />} />
-          </Routes>
+          {/* Toast Notification Container */}
+          <ToastContainer />
+
+          {/* Page Content */}
+          <main>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/add-patient" element={<AddPatient />} />
+              <Route path="/patient-records" element={<PatientRecords />} />
+              <Route path="/patient/:id" element={<PatientDetails />} />
+              <Route path="/big-data" element={<BigDataDashboard />} />
+            </Routes>
+          </main>
         </div>
       </div>
     </Router>

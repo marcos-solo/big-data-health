@@ -1,98 +1,158 @@
 /* ============================
-   GLOBAL STYLES
+   PAGE LAYOUT & HEADER
 ============================ */
-* {
+.records-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.records-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+}
+
+.records-header h2 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.subtitle {
+  color: var(--text-muted);
   margin: 0;
+}
+
+/* ============================
+   SEARCH INPUT STYLING
+============================ */
+.search-input {
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 300px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* ============================
+   TABLE STYLING
+============================ */
+.table-container {
   padding: 0;
-  box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
-}
-
-body {
-  background: #f4f7fc;
-  padding: 20px;
-  text-align: center;
-}
-
-/* ============================
-   PAGE HEADER
-============================ */
-h2 {
-  color: #2c3e50;
-  margin-bottom: 20px;
-  font-size: 28px;
-}
-
-/* ============================
-   TABLE STYLING (FULL-WIDTH)
-============================ */
-.patient-table {
-  width: 100%;
-  max-width: 1400px;
-  margin: auto;
-  border-collapse: collapse;
-  background: white;
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
   overflow: hidden;
 }
 
-.patient-table th, 
-.patient-table td {
-  padding: 14px 18px;
-  text-align: center;
-  border-bottom: 1px solid #ddd;
+.patient-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
 }
 
 .patient-table th {
-  background: #3498db;
-  color: white;
+  padding: 1rem 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
   text-transform: uppercase;
-}
-
-.patient-table tr:hover {
-  background: #ecf0f1;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  background: #f9fafb;
+  border-bottom: 1px solid var(--border);
 }
 
 .patient-table td {
-  color: #333;
-  font-size: 16px;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
 }
 
-.patient-table td:first-child {
-  font-weight: bold;  /* Make patient name bold */
+.patient-table tr:last-child td {
+  border-bottom: none;
+}
+
+.patient-name-cell {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.symptoms-cell span {
+  display: inline-block;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-badge {
+  display: inline-flex;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+}
+
+.status-badge.diagnosed {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.status-badge.pending {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 0.75rem;
 }
 
 /* ============================
    BUTTON STYLES
 ============================ */
-button {
-  border: none;
-  padding: 10px 15px;
-  border-radius: 5px;
+.btn-diagnose,
+.btn-delete {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: var(--radius);
   cursor: pointer;
-  transition: all 0.3s ease;
-  font-size: 14px;
+  transition: all 0.2s ease;
+  border: none;
 }
 
-.diagnose-button {
-  background: #2ecc71;
+.btn-diagnose {
+  background-color: var(--primary);
   color: white;
-  margin-right: 5px;
 }
 
-.diagnose-button:disabled {
-  background: #bdc3c7;
+.btn-diagnose:hover:not(:disabled) {
+  background-color: var(--primary-dark);
+}
+
+.btn-diagnose:disabled {
+  background-color: var(--border);
+  color: var(--text-muted);
   cursor: not-allowed;
 }
 
-.delete-button {
-  background: #e74c3c;
-  color: white;
+.btn-delete {
+  background-color: transparent;
+  color: #ef4444;
+  border: 1px solid #fee2e2;
 }
 
-button:hover {
-  opacity: 0.8;
+.btn-delete:hover {
+  background-color: #fef2f2;
+  border-color: #fecaca;
 }
 
 /* ============================
@@ -100,67 +160,88 @@ button:hover {
 ============================ */
 .modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
   display: flex;
-  align-items: center;
   justify-content: center;
-  z-index: 1000;
+  align-items: center;
+  z-index: 1100;
+  padding: 1rem;
 }
 
 .modal {
-  background: white;
-  padding: 30px;
-  width: 400px;
-  border-radius: 10px;
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
-  text-align: center;
+  width: 100%;
+  max-width: 440px;
 }
 
 .modal h3 {
-  color: #333;
-  margin-bottom: 15px;
+  margin: 0 0 1rem 0;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .modal p {
-  color: #666;
-  font-size: 16px;
-  margin-bottom: 20px;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
 }
 
-.modal-buttons {
+.modal-footer {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: 1rem;
 }
 
-.modal-buttons button {
-  padding: 10px 15px;
-  font-size: 14px;
+.btn-cancel,
+.btn-confirm {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
 }
 
-.confirm-button {
-  background: #3498db;
+.btn-cancel {
+  background-color: transparent;
+  color: var(--text-muted);
+}
+
+.btn-cancel:hover {
+  background-color: #f3f4f6;
+  color: var(--text-main);
+}
+
+.btn-confirm.primary {
+  background-color: var(--primary);
   color: white;
 }
-/* ============================
-   SEARCH INPUT STYLING
-============================ */
-.search-input {
-  width: 100%;
-  max-width: 400px;
-  padding: 10px;
-  font-size: 16px;
-  margin-bottom: 20px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  outline: none;
-  transition: all 0.3s ease;
+
+.btn-confirm.danger {
+  background-color: #ef4444;
+  color: white;
 }
 
-.search-input:focus {
-  border-color: #3498db;
-  box-shadow: 0px 0px 5px rgba(52, 152, 219, 0.5);
+.loading-state,
+.empty-state {
+  padding: 4rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #f3f4f6;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
